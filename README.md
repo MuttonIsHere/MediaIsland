@@ -4,7 +4,8 @@
 
 > **这个仓库是 [bywhite0/MediaIsland](https://github.com/bywhite0/MediaIsland) 的社区维护 fork。**
 > 插件原作者是 **bywhite0（白影White）**，歌词同步、音源适配、UI 全部出自他手。
-> 我们只是在他停更之后补上了 ClassIsland 2.1.0.1 的兼容和若干修复。
+> 我们在他停更的几个月里补上了 ClassIsland 2.1.0.1 的兼容与若干修复；
+> 上游已于 2026-12 恢复提交，通用歌词问题以上游为准。
 > **如果你觉得这个插件好用，请去给原作者点一个 Star** —— 那才是真正该被点亮的仓库。
 
 ---
@@ -101,7 +102,7 @@ Windows 给的 AUMID 有时很脏：QQ 音乐内置微信小程序运行时，�
 **1.2.3（当前）**
 
 - **来源图标不再串台**：`Tencent.QQMusic` 里 `Tencent` 只是厂商目录，微信在 `D:\Tencent\Weixin\`、
-  企业微信在 `...\Tencent\WXWork\`，实测 18 个进程同分；QQ 音乐没起来时图标就会被别人顶掉。
+  企业微信在 `...\Tencent\WXWork\`，实测本机有 47 个进程（14 个不同程序）同分；QQ 音乐没起来时图标就会被别人顶掉。
   现在要求**产品段必须命中**（`QQMusic`），没有合格候选就不显示图标；缓存也加了 TTL，
   播放器后启动能在下一首歌自动纠正。
 
@@ -163,15 +164,22 @@ powershell -ExecutionPolicy Bypass -File .\Tools\Pack-Cipx.ps1
 ## 七、与上游的关系
 
 - 本仓库是 [bywhite0/MediaIsland](https://github.com/bywhite0/MediaIsland) 的 fork
-- 歌词与播放器适配的修复位于 `dev/ci-v2`、`release/1.2.0`
 - ClassIsland 2.1.0.1 兼容适配位于 `compat/classisland-2.1.0.1`
-- 已向上游提交 PR [#47](https://github.com/bywhite0/MediaIsland/pull/47)，尚未处理
-- **若上游恢复维护，建议切回上游版本**，本仓库届时停止更新
+- 上游 PR [#47](https://github.com/bywhite0/MediaIsland/pull/47) 已由作者**关闭**（2026-12-02）：
+  暂停/恢复位置回退、单曲循环冻结这两个问题，作者已在 [`62aaab7`](https://github.com/bywhite0/MediaIsland/commit/62aaab7770467440133c18a1aa8d0f37db0ffe68) 中独立修复
+- **网易云 CDP 精确同步**：作者认为直接读取客户端内部页面、接管启动参数与快捷方式侵入性偏强，
+  更适合作为独立兼容方案而非通用歌词组件的一部分。因此这部分只保留在本 fork，不再向上游提交
+- 上游已恢复提交（2026-12 起）；**等上游发布包含该修复的正式版后，建议切回上游版本**
 - 问题反馈：[Issues](https://github.com/MuttonIsHere/MediaIsland/issues)
 
 ## 八、致谢与许可
 
 感谢 **bywhite0（白影White）** 写出这个插件，并允许社区在其基础上继续维护。
+
+> **通用歌词修复已被上游作者 bywhite0 在 `62aaab7` 中采纳。本 Fork 仅保留 ClassIsland 2.1.0.1 兼容层、网易云 CDP 接入及来源图标守卫。**
+
+换句话说：歌词底层的问题以上游为准；我们只负责三件事——让它在 ClassIsland 2.1.0.1 上能加载、
+让网易云能对齐时间轴、让来源图标不串台。
 
 本项目使用了以下第三方库：
 

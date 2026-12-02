@@ -37,7 +37,7 @@ MediaIsland.Services.PluginStartupLog|MediaIsland v1.2.3 已加载
 
 QQ 音乐的 AUMID 是 `Tencent.QQMusic`，其中 `Tencent` 只是**厂商目录**。而
 微信在 `D:\Tencent\Weixin\`、企业微信在 `...\Tencent\WXWork\`、连 WorkBuddy 自带的
-腾讯文档引擎 `editor_sdk.exe` 都在 `@tencent\` 下——实测**18 个进程同时命中 `Tencent` 且同分**。
+腾讯文档引擎 `editor_sdk.exe` 都在 `@tencent\` 下——实测本机有 **47 个进程、14 个不同程序**同时命中 `Tencent` 且同分（含微信、企业微信、QQ、WeMail）。
 QQ 音乐进程还没起来（或会话残留）时，`if (score > bestScore)` 取首个，谁先被枚举谁就是图标，
 于是封面旁边出现了企业微信。更糟的是解析结果按 AUMID 缓存一整个会话，错一次就错到底。
 
