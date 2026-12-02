@@ -170,6 +170,9 @@ powershell -ExecutionPolicy Bypass -File .\Tools\Pack-Cipx.ps1
 - **网易云 CDP 精确同步**：作者认为直接读取客户端内部页面、接管启动参数与快捷方式侵入性偏强，
   更适合作为独立兼容方案而非通用歌词组件的一部分。因此这部分只保留在本 fork，不再向上游提交
 - 上游已恢复提交（2026-12 起）；**等上游发布包含该修复的正式版后，建议切回上游版本**
+- 本仓库**不再向任何上游或官方仓库提交 PR**：`#47` 是最后一次（已由作者关闭）；
+  插件市场索引 PR（[ClassIsland/PluginIndex#236](https://github.com/ClassIsland/PluginIndex/pull/236)）
+  也已主动撤回，CE 版此后只通过本仓库的 Release 分发
 - 问题反馈：[Issues](https://github.com/MuttonIsHere/MediaIsland/issues)
 
 ## 八、致谢与许可
